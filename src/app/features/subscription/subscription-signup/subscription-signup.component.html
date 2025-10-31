@@ -1,0 +1,218 @@
+<div class="subscription-container">
+  <!-- Left Panel - Marketing Content -->
+  <div class="left-panel">
+    <div class="content">
+      <h1 class="title">Unlock Your<br>Firm's Potential</h1>
+      
+      <p class="description">
+        Streamline project management, optimize resource allocation, and drive growth for your IT consultancy.
+      </p>
+      
+      <!-- Testimonial -->
+      <div class="testimonial">
+        <blockquote>
+          "This platform has revolutionized how we manage our projects. It's an indispensable tool for any serious IT firm."
+        </blockquote>
+        <cite>- Alex Johnson, CEO of InnovateTech</cite>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Right Panel - Subscription Form -->
+  <div class="right-panel">
+    <div class="form-container">
+      <div class="header">
+        <div class="logo">
+          <mat-icon>business</mat-icon>
+          <span>TechFlow</span>
+        </div>
+        <h2>Create Your Account</h2>
+        <p>Choose a plan that fits your team's needs.</p>
+      </div>
+      
+      <!-- Billing Cycle Toggle -->
+      <div class="billing-toggle">
+        <button 
+          type="button"
+          class="toggle-btn"
+          [class.active]="billingCycle === 'monthly'"
+          (click)="setBillingCycle('monthly')">
+          Monthly
+        </button>
+        <button 
+          type="button"
+          class="toggle-btn"
+          [class.active]="billingCycle === 'yearly'"
+          (click)="setBillingCycle('yearly')">
+          Yearly
+          <span class="save-badge">Save 15%</span>
+        </button>
+      </div>
+      
+      <!-- Plan Selection -->
+      <div class="plans-section">
+        <div 
+          class="plan-card"
+          *ngFor="let plan of plans"
+          [class.selected]="selectedPlan?.id === plan.id"
+          [class.recommended]="plan.id === 'professional'"
+          (click)="selectPlan(plan.id)">
+          
+          <div class="plan-header">
+            <div class="plan-info">
+              <h4>{{ plan.name }}</h4>
+              <div class="price">
+                <span class="amount">${{ billingCycle === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice }}</span>
+                <span class="period">{{ billingCycle === 'monthly' ? '/month' : '/year' }}</span>
+              </div>
+            </div>
+            <div class="plan-select">
+              <div class="radio" [class.checked]="selectedPlan?.id === plan.id"></div>
+            </div>
+          </div>
+          
+          <ul class="features-list">
+            <li *ngFor="let feature of plan.features">
+              <mat-icon class="check-icon">check</mat-icon>
+              {{ feature }}
+            </li>
+          </ul>
+          
+          <div *ngIf="plan.id === 'professional'" class="recommended-badge">
+            Most Popular
+          </div>
+        </div>
+      </div>
+      
+      <!-- Form -->
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+        <!-- Personal Information -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="fullName" placeholder="Enter your full name">
+            <mat-error *ngIf="signupForm.get('fullName')?.hasError('required')">
+              Full name is required
+            </mat-error>
+            <mat-error *ngIf="signupForm.get('fullName')?.hasError('minlength')">
+              Full name must be at least 2 characters
+            </mat-error>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Company Name</mat-label>
+            <input matInput formControlName="companyName" placeholder="Your company's name">
+            <mat-error *ngIf="signupForm.get('companyName')?.hasError('required')">
+              Company name is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="you@company.com">
+          <mat-error *ngIf="signupForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('email')?.hasError('email')">
+            Please enter a valid email
+          </mat-error>
+        </mat-form-field>
+        
+        <!-- Payment Details Section -->
+        <div class="section-header">
+          <h3>Payment Details</h3>
+        </div>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Card Number</mat-label>
+          <input matInput 
+                 formControlName="cardNumber" 
+                 placeholder="1234 5678 9012 3456"
+                 maxlength="19"
+                 (input)="formatCardNumber($event)">
+          <mat-icon matSuffix class="card-icon">credit_card</mat-icon>
+          <mat-error *ngIf="signupForm.get('cardNumber')?.hasError('required')">
+            Card number is required
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('cardNumber')?.hasError('pattern')">
+            Please enter a valid card number
+          </mat-error>
+        </mat-form-field>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>MM / YY</mat-label>
+            <input matInput 
+                   formControlName="expiryDate" 
+                   placeholder="MM/YY"
+                   maxlength="5"
+                   (input)="formatExpiryDate($event)">
+            <mat-error *ngIf="signupForm.get('expiryDate')?.hasError('required')">
+              Expiry date is required
+            </mat-error>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>CVC</mat-label>
+            <input matInput formControlName="cvv" placeholder="123" maxlength="4">
+            <mat-error *ngIf="signupForm.get('cvv')?.hasError('required')">
+              CVC is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        <!-- Price Breakdown -->
+        <div class="price-breakdown">
+          <div class="breakdown-item">
+            <span>{{ selectedPlan?.name }} Plan ({{ billingCycle === 'monthly' ? 'Monthly' : 'Yearly' }})</span>
+            <span>${{ getPrice().toFixed(2) }}</span>
+          </div>
+          
+          <div class="breakdown-item" *ngIf="billingCycle === 'yearly' && getDiscountAmount() > 0">
+            <span>Discount ({{ getDiscountPercentage() }}%)</span>
+            <span class="discount">-${{ getDiscountAmount().toFixed(2) }}</span>
+          </div>
+          
+          <div class="breakdown-item">
+            <span>Tax (Est.)</span>
+            <span>${{ getTaxAmount().toFixed(2) }}</span>
+          </div>
+          
+          <mat-divider></mat-divider>
+          
+          <div class="breakdown-item total">
+            <span><strong>Total</strong></span>
+            <span><strong>${{ getTotal().toFixed(2) }}</strong></span>
+          </div>
+        </div>
+        
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          mat-raised-button 
+          color="primary" 
+          class="submit-btn"
+          [disabled]="signupForm.invalid || loading">
+          
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          <span *ngIf="!loading">Complete Purchase - Pay ${{ getTotal().toFixed(2) }}/{{ billingCycle === 'monthly' ? 'mo' : 'year' }}</span>
+          <span *ngIf="loading">Processing...</span>
+        </button>
+        
+        <!-- Security Notice -->
+        <div class="security-notice">
+          <mat-icon>lock</mat-icon>
+          <span>SSL Secured Payment</span>
+        </div>
+        
+        <!-- Terms -->
+        <p class="terms">
+          By clicking "Complete Purchase", you agree to our 
+          <a href="#" target="_blank">Terms of Service</a> and 
+          <a href="#" target="_blank">Privacy Policy</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>

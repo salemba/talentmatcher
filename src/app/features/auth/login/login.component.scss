@@ -1,0 +1,234 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    padding: 10px;
+    gap: 15px;
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+
+  mat-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+
+    .login-avatar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 16px;
+
+      mat-icon {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    mat-card-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    mat-card-subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
+
+.forgot-password-link {
+  color: #667eea !important;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 0;
+  min-width: auto;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.login-button {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+
+  mat-spinner {
+    margin-right: 10px;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+  }
+}
+
+.signup-text {
+  text-align: center;
+  margin: 16px 0 0 0;
+  font-size: 14px;
+  color: #666;
+
+  a {
+    color: #667eea;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0;
+    min-width: auto;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.demo-card {
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+
+  mat-card-header {
+    margin-bottom: 16px;
+
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      color: #333;
+
+      mat-icon {
+        color: #667eea;
+      }
+    }
+  }
+
+  .demo-account {
+    padding: 12px 0;
+
+    h4 {
+      margin: 0 0 8px 0;
+      color: #333;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    p {
+      margin: 4px 0;
+      font-size: 12px;
+      color: #666;
+
+      strong {
+        color: #333;
+      }
+    }
+
+    mat-chip {
+      font-size: 11px;
+      height: 24px;
+      margin-top: 4px;
+    }
+  }
+
+  mat-divider {
+    margin: 12px 0;
+  }
+}
+
+// Error snackbar styles
+::ng-deep .error-snackbar {
+  background-color: #f44336;
+  color: white;
+}
+
+::ng-deep .success-snackbar {
+  background-color: #4caf50;
+  color: white;
+}
+
+// Form field customization
+::ng-deep .mat-form-field-outline {
+  border-radius: 8px;
+}
+
+::ng-deep .mat-form-field-outline-thick {
+  border-width: 2px;
+}
+
+::ng-deep .mat-focused .mat-form-field-outline-thick {
+  border-color: #667eea;
+}
+
+// Animation
+.login-card, .demo-card {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Center card actions
+.center-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}

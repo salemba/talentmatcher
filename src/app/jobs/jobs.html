@@ -1,0 +1,208 @@
+<div class="jobs-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Jobs Management</h1>
+      <p>Manage job postings and track applications and matches</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="addJob()">
+        <mat-icon>add</mat-icon>
+        Post New Job
+      </button>
+      <button mat-stroked-button (click)="exportJobs()">
+        <mat-icon>download</mat-icon>
+        Export
+      </button>
+    </div>
+  </div>
+
+  <!-- Search and Filters -->
+  <mat-card class="search-card">
+    <mat-card-content>
+      <form [formGroup]="searchForm" class="search-form">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search jobs...</mat-label>
+          <input matInput formControlName="search" placeholder="Title, company, skills...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option *ngFor="let status of statusOptions" [value]="status">
+              {{ status }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="type">
+            <mat-option *ngFor="let type of typeOptions" [value]="type">
+              {{ type }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Jobs Table -->
+  <mat-card class="table-card">
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort class="jobs-table">
+          
+          <!-- Title Column -->
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Job Title</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="job-info">
+                <div class="job-title">{{ job.title }}</div>
+                <div class="job-meta">
+                  <span class="salary">{{ job.salary }}</span>
+                  <mat-chip class="level-chip">{{ job.level }}</mat-chip>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Company Column -->
+          <ng-container matColumnDef="company">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Company</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="company-info">
+                <div class="company-name">{{ job.company }}</div>
+                <div class="posted-date">
+                  Posted {{ job.postedDate | date:'shortDate' }}
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Location Column -->
+          <ng-container matColumnDef="location">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Location</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="location-info">
+                <mat-icon class="location-icon">location_on</mat-icon>
+                {{ job.location }}
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Type Column -->
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
+            <td mat-cell *matCellDef="let job">
+              <mat-chip [color]="getTypeColor(job.type)">
+                {{ job.type }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Skills Column -->
+          <ng-container matColumnDef="skills">
+            <th mat-header-cell *matHeaderCellDef>Skills Required</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="skills-container">
+                <mat-chip-set>
+                  <mat-chip *ngFor="let skill of job.skills.slice(0, 3)">
+                    {{ skill }}
+                  </mat-chip>
+                  <mat-chip *ngIf="job.skills.length > 3" class="more-skills">
+                    +{{ job.skills.length - 3 }} more
+                  </mat-chip>
+                </mat-chip-set>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Applications Column -->
+          <ng-container matColumnDef="applications">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Applications</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="stats-info">
+                <button mat-button class="stat-button" (click)="viewApplications(job)">
+                  <mat-icon matBadge="{{ job.applications }}" matBadgeColor="primary">description</mat-icon>
+                  {{ job.applications }}
+                </button>
+                <button mat-button class="stat-button" (click)="viewMatches(job)">
+                  <mat-icon matBadge="{{ job.matches }}" matBadgeColor="accent">link</mat-icon>
+                  {{ job.matches }}
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="status-info">
+                <mat-chip [color]="getStatusColor(job.status)">
+                  {{ job.status }}
+                </mat-chip>
+                <div class="deadline-info" *ngIf="job.status === 'Active'">
+                  <ng-container [ngSwitch]="getDaysUntilDeadline(job.deadline) > 0">
+                    <span *ngSwitchCase="true" class="days-left">
+                      {{ getDaysUntilDeadline(job.deadline) }} days left
+                    </span>
+                    <span *ngSwitchDefault class="overdue">
+                      Overdue
+                    </span>
+                  </ng-container>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="actions-container">
+                <button mat-icon-button [matMenuTriggerFor]="menu">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                  <button mat-menu-item (click)="viewJob(job)">
+                    <mat-icon>visibility</mat-icon>
+                    View Details
+                  </button>
+                  <button mat-menu-item (click)="editJob(job)">
+                    <mat-icon>edit</mat-icon>
+                    Edit
+                  </button>
+                  <button mat-menu-item (click)="duplicateJob(job)">
+                    <mat-icon>content_copy</mat-icon>
+                    Duplicate
+                  </button>
+                  <button mat-menu-item (click)="pauseJob(job)" *ngIf="job.status === 'Active'">
+                    <mat-icon>pause</mat-icon>
+                    Pause
+                  </button>
+                  <button mat-menu-item (click)="deleteJob(job)">
+                    <mat-icon>delete</mat-icon>
+                    Delete
+                  </button>
+                </mat-menu>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <!-- Paginator -->
+      <mat-paginator 
+        [pageSizeOptions]="[5, 10, 25, 100]"
+        [pageSize]="10"
+        showFirstLastButtons>
+      </mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

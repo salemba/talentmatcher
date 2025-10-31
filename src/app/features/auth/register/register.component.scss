@@ -1,0 +1,313 @@
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  @media (max-width: 768px) {
+    padding: 10px;
+  }
+}
+
+.register-card {
+  width: 100%;
+  max-width: 800px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+
+  @media (max-width: 768px) {
+    padding: 20px;
+    max-width: 600px;
+  }
+
+  mat-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 30px;
+
+    .register-avatar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 16px;
+
+      mat-icon {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    mat-card-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    mat-card-subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+  }
+}
+
+.plan-selection {
+  margin-bottom: 30px;
+
+  h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plan-card {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  background: white;
+
+  &:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  }
+
+  &.selected {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+
+  &.popular {
+    border-color: #ff6b6b;
+    
+    &:hover, &.selected {
+      border-color: #ff6b6b;
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    }
+  }
+
+  .plan-header {
+    text-align: center;
+    margin-bottom: 16px;
+
+    h4 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+
+      .price {
+        font-size: 24px;
+        font-weight: 700;
+        color: #667eea;
+      }
+
+      .period {
+        font-size: 14px;
+        color: #666;
+      }
+    }
+  }
+
+  .plan-features {
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #555;
+
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        color: #4caf50;
+      }
+    }
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    font-size: 11px;
+    height: 20px;
+  }
+}
+
+.form-divider {
+  margin: 30px 0;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  flex: 1;
+  min-width: 0;
+
+  @media (max-width: 600px) {
+    width: 100%;
+  }
+}
+
+.terms-section {
+  margin: 16px 0;
+
+  mat-checkbox {
+    font-size: 13px;
+
+    a {
+      color: #667eea;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  mat-error {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
+
+.register-button {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+
+  mat-spinner {
+    margin-right: 10px;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+  }
+}
+
+.login-text {
+  text-align: center;
+  margin: 16px 0 0 0;
+  font-size: 14px;
+  color: #666;
+
+  a {
+    color: #667eea;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0;
+    min-width: auto;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Error snackbar styles
+::ng-deep .error-snackbar {
+  background-color: #f44336;
+  color: white;
+}
+
+::ng-deep .success-snackbar {
+  background-color: #4caf50;
+  color: white;
+}
+
+// Form field customization
+::ng-deep .mat-form-field-outline {
+  border-radius: 8px;
+}
+
+::ng-deep .mat-form-field-outline-thick {
+  border-width: 2px;
+}
+
+::ng-deep .mat-focused .mat-form-field-outline-thick {
+  border-color: #667eea;
+}
+
+// Animation
+.register-card {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Center card actions
+.center-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}

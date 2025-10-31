@@ -1,0 +1,444 @@
+.subscription-dashboard {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+.dashboard-header {
+  margin-bottom: 32px;
+
+  .header-content {
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 4px 0;
+    }
+
+    .header-subtitle {
+      font-size: 16px;
+      color: #666;
+      margin: 0;
+    }
+  }
+}
+
+// Current Subscription Card
+.current-subscription-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .subscription-avatar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .subscription-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+  }
+
+  .status-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      width: fit-content;
+
+      &.status-active {
+        background-color: #e8f5e8;
+        color: #2e7d32;
+      }
+
+      &.status-trial {
+        background-color: #fff3e0;
+        color: #f57c00;
+      }
+
+      &.status-expired {
+        background-color: #ffebee;
+        color: #d32f2f;
+      }
+
+      &.status-canceled {
+        background-color: #f5f5f5;
+        color: #616161;
+      }
+    }
+
+    .trial-warning {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #f57c00;
+      font-size: 13px;
+
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .subscription-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .label {
+        font-size: 12px;
+        color: #666;
+        font-weight: 500;
+      }
+
+      .value {
+        font-size: 14px;
+        color: #333;
+      }
+    }
+  }
+}
+
+// Usage Card
+.usage-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .usage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+  }
+
+  .usage-item {
+    .usage-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+
+      mat-icon {
+        color: #667eea;
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+
+      .usage-title {
+        font-weight: 500;
+        color: #333;
+      }
+
+      .warning-chip {
+        font-size: 10px;
+        height: 20px;
+        margin-left: auto;
+      }
+    }
+
+    .usage-progress {
+      mat-progress-bar {
+        height: 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+      }
+
+      .usage-text {
+        font-size: 13px;
+        color: #666;
+        text-align: center;
+      }
+    }
+  }
+}
+
+// Plans Card
+.plans-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .billing-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+
+    .billing-group {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .plan-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    position: relative;
+    background: white;
+
+    &:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+    }
+
+    &.current-plan {
+      border-color: #2196f3;
+      background: rgba(33, 150, 243, 0.05);
+    }
+
+    &.popular {
+      border-color: #ff6b6b;
+
+      &:hover {
+        box-shadow: 0 4px 16px rgba(255, 107, 107, 0.3);
+      }
+    }
+
+    .plan-header {
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+
+      h3 {
+        margin: 0 0 12px 0;
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .plan-price {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 4px;
+        margin-bottom: 8px;
+
+        .price {
+          font-size: 28px;
+          font-weight: 700;
+          color: #667eea;
+        }
+
+        .period {
+          font-size: 14px;
+          color: #666;
+        }
+      }
+
+      .popular-badge, .current-badge {
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        font-size: 11px;
+        height: 24px;
+      }
+    }
+
+    .plan-features {
+      margin-bottom: 24px;
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: #555;
+
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          color: #4caf50;
+        }
+      }
+    }
+
+    .plan-action {
+      text-align: center;
+
+      button {
+        width: 100%;
+        height: 40px;
+        font-weight: 500;
+
+        mat-spinner {
+          margin-right: 8px;
+        }
+      }
+
+      .downgrade-note {
+        font-size: 12px;
+        color: #666;
+        font-style: italic;
+      }
+    }
+  }
+}
+
+// Billing Card
+.billing-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .no-billing {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      color: #ccc;
+    }
+
+    p {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+
+  .billing-table {
+    overflow-x: auto;
+
+    .billing-mat-table {
+      width: 100%;
+
+      mat-header-cell {
+        font-weight: 600;
+        color: #333;
+      }
+
+      mat-cell {
+        color: #666;
+      }
+
+      mat-chip {
+        color: white;
+        font-size: 11px;
+        height: 24px;
+      }
+    }
+  }
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #666;
+
+  mat-spinner {
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
+
+// Global styles
+::ng-deep .mat-card {
+  border: none !important;
+}
+
+::ng-deep .mat-progress-bar {
+  .mat-progress-bar-buffer {
+    background-color: #f5f5f5;
+  }
+}
+
+::ng-deep .mat-button-toggle-group {
+  .mat-button-toggle {
+    border: none;
+    background: white;
+    color: #666;
+
+    &.mat-button-toggle-checked {
+      background: #667eea;
+      color: white;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .subscription-info {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .usage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .billing-toggle {
+    margin-bottom: 24px;
+  }
+}
+
+// Animation
+.subscription-dashboard {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

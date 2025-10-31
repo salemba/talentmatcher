@@ -1,0 +1,188 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>Dashboard Overview</h1>
+    <p>Welcome back! Here's what's happening with your talent matching platform.</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-info">
+            <h2>{{ stats.totalCandidates | number }}</h2>
+            <p>Total Candidates</p>
+          </div>
+          <mat-icon class="stat-icon candidates">people</mat-icon>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-info">
+            <h2>{{ stats.activeJobs | number }}</h2>
+            <p>Active Jobs</p>
+          </div>
+          <mat-icon class="stat-icon jobs">work</mat-icon>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-info">
+            <h2>{{ stats.matchesThisMonth | number }}</h2>
+            <p>Matches This Month</p>
+          </div>
+          <mat-icon class="stat-icon matches">link</mat-icon>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-info">
+            <h2>{{ stats.placementRate }}%</h2>
+            <p>Placement Rate</p>
+          </div>
+          <mat-icon class="stat-icon placement">trending_up</mat-icon>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Matches Over Time</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <canvas *ngIf="isBrowser" baseChart
+                  [data]="matchesChart.data"
+                  [options]="matchesChart.options"
+                  [type]="matchesChart.type">
+          </canvas>
+          <div *ngIf="!isBrowser" class="chart-placeholder">
+            Chart will load when browser JavaScript is available
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="chart-container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Top Skills in Demand</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <canvas *ngIf="isBrowser" baseChart
+                  [data]="skillsChart.data"
+                  [options]="skillsChart.options"
+                  [type]="skillsChart.type">
+          </canvas>
+          <div *ngIf="!isBrowser" class="chart-placeholder">
+            Chart will load when browser JavaScript is available
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="content-section">
+    <!-- Recent Activities -->
+    <div class="activities-container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Recent Activities</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="activities-list">
+            <div class="activity-item" *ngFor="let activity of recentActivities">
+              <mat-icon [color]="getActivityColor(activity.type)" class="activity-icon">
+                {{ getActivityIcon(activity.type) }}
+              </mat-icon>
+              <div class="activity-details">
+                <div class="activity-main">
+                  <strong>{{ activity.candidate }}</strong>
+                  <ng-container [ngSwitch]="activity.type">
+                    <span *ngSwitchCase="'match'">matched with</span>
+                    <span *ngSwitchCase="'application'">applied to</span>
+                    <span *ngSwitchCase="'hire'">was hired for</span>
+                  </ng-container>
+                  <strong>{{ activity.job }}</strong>
+                  at {{ activity.company }}
+                </div>
+                <div class="activity-time">{{ activity.time }}</div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Top Candidates -->
+    <div class="candidates-container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Top Candidates</mat-card-title>
+          <mat-card-subtitle>Highest scoring available candidates</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="candidates-list">
+            <div class="candidate-item" *ngFor="let candidate of topCandidates">
+              <div class="candidate-info">
+                <div class="candidate-name">{{ candidate.name }}</div>
+                <div class="candidate-skills">
+                  <mat-chip-set>
+                    <mat-chip *ngFor="let skill of candidate.skills">{{ skill }}</mat-chip>
+                  </mat-chip-set>
+                </div>
+              </div>
+              <div class="candidate-score">
+                <div class="score">{{ candidate.score }}%</div>
+                <mat-chip [color]="getStatusColor(candidate.status)">{{ candidate.status }}</mat-chip>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Quick Actions</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="actions-grid">
+          <button mat-raised-button color="primary" routerLink="/candidates">
+            <mat-icon>person_add</mat-icon>
+            Add Candidate
+          </button>
+          <button mat-raised-button color="accent" routerLink="/jobs">
+            <mat-icon>work</mat-icon>
+            Post New Job
+          </button>
+          <button mat-raised-button routerLink="/analytics">
+            <mat-icon>analytics</mat-icon>
+            View Analytics
+          </button>
+          <button mat-raised-button>
+            <mat-icon>download</mat-icon>
+            Export Report
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,263 @@
+.candidates-container {
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    
+    .header-content {
+      h1 {
+        margin: 0 0 8px 0;
+        color: #2c3e50;
+        font-weight: 600;
+      }
+      
+      p {
+        color: #6c757d;
+        margin: 0;
+      }
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    }
+  }
+}
+
+.search-card {
+  margin-bottom: 24px;
+  
+  .search-form {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    
+    .search-field {
+      flex: 1;
+      max-width: 400px;
+    }
+    
+    .filter-field {
+      min-width: 150px;
+    }
+  }
+}
+
+.table-card {
+  .table-container {
+    overflow-x: auto;
+    
+    .candidates-table {
+      width: 100%;
+      
+      .mat-mdc-header-cell {
+        font-weight: 600;
+        color: #2c3e50;
+      }
+      
+      .mat-mdc-cell {
+        padding: 12px 16px;
+      }
+    }
+  }
+}
+
+.candidate-info {
+  .candidate-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  
+  .candidate-phone {
+    font-size: 0.85em;
+    color: #6c757d;
+  }
+}
+
+.email-link {
+  color: #1976d2;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  
+  .location-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #6c757d;
+  }
+}
+
+.skills-container {
+  .mat-mdc-chip-set {
+    .mat-mdc-chip {
+      font-size: 0.75em;
+      height: 24px;
+    }
+    
+    .more-skills {
+      background-color: #e0e0e0;
+      color: #666;
+    }
+  }
+}
+
+.score-container {
+  .score-value {
+    font-weight: 600;
+    font-size: 0.9em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  
+  .score-bar {
+    width: 60px;
+    height: 4px;
+    background-color: #e0e0e0;
+    border-radius: 2px;
+    overflow: hidden;
+    
+    .score-fill {
+      height: 100%;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+  }
+}
+
+.actions-container {
+  .mat-mdc-icon-button {
+    color: #6c757d;
+    
+    &:hover {
+      color: #2c3e50;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .candidates-container {
+    .page-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  }
+  
+  .search-card {
+    .search-form {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      
+      .search-field,
+      .filter-field {
+        max-width: none;
+        min-width: auto;
+      }
+    }
+  }
+  
+  // Hide some columns on mobile
+  .candidates-table {
+    .mat-column-location,
+    .mat-column-experience {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    .header-actions {
+      flex-direction: column;
+      
+      button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+  
+  // Show only essential columns on small mobile
+  .candidates-table {
+    .mat-column-email,
+    .mat-column-score {
+      display: none;
+    }
+  }
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  
+  mat-spinner {
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: #6c757d;
+    font-size: 16px;
+    margin: 0;
+  }
+}
+
+// Material Design overrides
+.mat-mdc-paginator {
+  background-color: transparent;
+}
+
+.mat-mdc-chip.mat-primary {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.mat-mdc-chip.mat-accent {
+  background-color: #fce4ec;
+  color: #c2185b;
+}
+
+.mat-mdc-chip.mat-warn {
+  background-color: #e8f5e8;
+  color: #4caf50;
+}
+
+// Snackbar styles
+.success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}

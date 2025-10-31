@@ -1,0 +1,120 @@
+<div class="upgrade-plan-container">
+  <div class="header">
+    <h1>Choose Your Plan</h1>
+    <p>Select the perfect plan for your team's needs</p>
+    
+    <!-- Billing Cycle Toggle -->
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" 
+                   (selectedIndexChange)="onTabChange($event)"
+                   class="billing-tabs">
+      <mat-tab label="Monthly"></mat-tab>
+      <mat-tab label="Yearly">
+        <ng-template mat-tab-label>
+          <span>Yearly</span>
+          <mat-chip color="accent" selected class="savings-chip">Save up to 17%</mat-chip>
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading plans...</p>
+  </div>
+
+  <!-- Plans Grid -->
+  <div *ngIf="!loading" class="plans-grid">
+    <mat-card *ngFor="let planEntry of getPlanEntries()" 
+              class="plan-card"
+              [class.current-plan]="isCurrentPlan(planEntry[0])"
+              [class.recommended]="planEntry[0] === 'professional'">
+      
+      <!-- Recommended Badge -->
+      <div *ngIf="planEntry[0] === 'professional'" class="recommended-badge">
+        <mat-chip color="accent" selected>Most Popular</mat-chip>
+      </div>
+
+      <!-- Current Plan Badge -->
+      <div *ngIf="isCurrentPlan(planEntry[0])" class="current-badge">
+        <mat-chip color="primary" selected>Current Plan</mat-chip>
+      </div>
+
+      <mat-card-header>
+        <mat-card-title>{{ planEntry[1].name }}</mat-card-title>
+        <mat-card-subtitle>{{ planEntry[1].description }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <!-- Pricing -->
+        <div class="pricing">
+          <div class="price">
+            {{ formatPrice(planEntry[1]) }}
+            <span class="period">{{ getBillingCycleText() }}</span>
+          </div>
+          
+          <div *ngIf="selectedBilling === 'yearly'" class="yearly-savings">
+            Save {{ getYearlySavings(planEntry[1]) }}% yearly
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+          <h4>Features included:</h4>
+          <ul>
+            <li *ngFor="let feature of planEntry[1].features">
+              <mat-icon color="primary">check</mat-icon>
+              {{ feature }}
+            </li>
+          </ul>
+        </div>
+
+        <!-- Limits -->
+        <div class="limits">
+          <div class="limit-item">
+            <mat-icon>people</mat-icon>
+            <span>{{ planEntry[1].limits.users === -1 ? 'Unlimited' : planEntry[1].limits.users }} users</span>
+          </div>
+          <div class="limit-item">
+            <mat-icon>person</mat-icon>
+            <span>{{ planEntry[1].limits.candidates === -1 ? 'Unlimited' : planEntry[1].limits.candidates }} candidates</span>
+          </div>
+          <div class="limit-item">
+            <mat-icon>work</mat-icon>
+            <span>{{ planEntry[1].limits.jobs === -1 ? 'Unlimited' : planEntry[1].limits.jobs }} jobs</span>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button 
+                [color]="getButtonColor(planEntry[0])"
+                [disabled]="isCurrentPlan(planEntry[0]) || upgrading"
+                (click)="selectPlan(planEntry[0])"
+                class="select-button">
+          
+          <mat-spinner *ngIf="upgrading" diameter="20"></mat-spinner>
+          <span *ngIf="!upgrading">{{ getButtonText(planEntry[0]) }}</span>
+          <span *ngIf="upgrading">Processing...</span>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Payment Method Section -->
+  <div *ngIf="!loading && currentPlan" class="payment-section">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Payment Method</mat-card-title>
+        <mat-card-subtitle>Manage your payment methods</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-actions>
+        <button mat-button (click)="openPaymentMethodDialog()">
+          <mat-icon>credit_card</mat-icon>
+          Manage Payment Methods
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

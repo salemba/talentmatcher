@@ -1,0 +1,275 @@
+.jobs-container {
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    
+    .header-content {
+      h1 {
+        margin: 0 0 8px 0;
+        color: #2c3e50;
+        font-weight: 600;
+      }
+      
+      p {
+        color: #6c757d;
+        margin: 0;
+      }
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    }
+  }
+}
+
+.search-card {
+  margin-bottom: 24px;
+  
+  .search-form {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    
+    .search-field {
+      flex: 1;
+      max-width: 400px;
+    }
+    
+    .filter-field {
+      min-width: 150px;
+    }
+  }
+}
+
+.table-card {
+  .table-container {
+    overflow-x: auto;
+    
+    .jobs-table {
+      width: 100%;
+      
+      .mat-mdc-header-cell {
+        font-weight: 600;
+        color: #2c3e50;
+      }
+      
+      .mat-mdc-cell {
+        padding: 12px 16px;
+        vertical-align: top;
+      }
+    }
+  }
+}
+
+.job-info {
+  .job-title {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #2c3e50;
+  }
+  
+  .job-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .salary {
+      font-size: 0.85em;
+      color: #6c757d;
+    }
+    
+    .level-chip {
+      font-size: 0.75em;
+      height: 20px;
+      background-color: #e3f2fd;
+      color: #1976d2;
+    }
+  }
+}
+
+.company-info {
+  .company-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  
+  .posted-date {
+    font-size: 0.85em;
+    color: #6c757d;
+  }
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  
+  .location-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #6c757d;
+  }
+}
+
+.skills-container {
+  .mat-mdc-chip-set {
+    .mat-mdc-chip {
+      font-size: 0.75em;
+      height: 24px;
+    }
+    
+    .more-skills {
+      background-color: #e0e0e0;
+      color: #666;
+    }
+  }
+}
+
+.stats-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  .stat-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    min-width: auto;
+    font-size: 0.85em;
+    
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+}
+
+.status-info {
+  .deadline-info {
+    margin-top: 4px;
+    font-size: 0.75em;
+    
+    .days-left {
+      color: #6c757d;
+    }
+    
+    .overdue {
+      color: #f44336;
+      font-weight: 500;
+    }
+  }
+}
+
+.actions-container {
+  .mat-mdc-icon-button {
+    color: #6c757d;
+    
+    &:hover {
+      color: #2c3e50;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .jobs-table {
+    .mat-column-skills {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .jobs-container {
+    .page-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  }
+  
+  .search-card {
+    .search-form {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      
+      .search-field,
+      .filter-field {
+        max-width: none;
+        min-width: auto;
+      }
+    }
+  }
+  
+  // Hide some columns on mobile
+  .jobs-table {
+    .mat-column-location,
+    .mat-column-type {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    .header-actions {
+      flex-direction: column;
+      
+      button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+  
+  // Show only essential columns on small mobile
+  .jobs-table {
+    .mat-column-company,
+    .mat-column-applications {
+      display: none;
+    }
+  }
+}
+
+// Material Design overrides
+.mat-mdc-chip.mat-primary {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.mat-mdc-chip.mat-accent {
+  background-color: #fce4ec;
+  color: #c2185b;
+}
+
+.mat-mdc-chip.mat-warn {
+  background-color: #e8f5e8;
+  color: #4caf50;
+}
+
+// Badge styles
+.mat-badge-content {
+  font-size: 10px;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+}

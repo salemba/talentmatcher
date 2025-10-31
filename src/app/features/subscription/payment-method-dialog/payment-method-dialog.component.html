@@ -1,0 +1,42 @@
+<div mat-dialog-content>
+  <h2 mat-dialog-title>Payment Methods</h2>
+  
+  <div class="payment-methods-container">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Loading payment methods...</p>
+    </div>
+
+    <!-- Payment Methods List -->
+    <div *ngIf="!loading">
+      <div *ngIf="paymentMethods.length === 0" class="no-methods">
+        <mat-icon color="accent">credit_card</mat-icon>
+        <p>No payment methods found</p>
+        <p class="subtitle">Add a payment method to manage your subscription</p>
+      </div>
+
+      <div *ngFor="let method of paymentMethods" class="payment-method-card">
+        <mat-card>
+          <mat-card-content>
+            <div class="method-info">
+              <mat-icon [color]="'primary'">{{ getCardBrandIcon(method.card?.brand || '') }}</mat-icon>
+              <div class="card-details">
+                <div class="card-brand">{{ method.card?.brand?.toUpperCase() }} •••• {{ method.card?.last4 }}</div>
+                <div class="card-expiry">Expires {{ method.card?.expMonth }}/{{ method.card?.expYear }}</div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="addPaymentMethod()">
+    <mat-icon>add</mat-icon>
+    Add Payment Method
+  </button>
+</div>

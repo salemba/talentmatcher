@@ -1,0 +1,216 @@
+<div class="team-management-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>Team Management</h1>
+    <button mat-raised-button color="primary" (click)="openInviteDialog()">
+      <mat-icon>person_add</mat-icon>
+      Invite Team Member
+    </button>
+  </div>
+
+  <!-- Team Statistics -->
+  <div class="stats-grid" *ngIf="teamStats && !loadingStats">
+    <mat-card *ngFor="let stat of getStatsArray()" class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-value" [style.color]="stat.color === 'primary' ? '#3f51b5' : stat.color === 'accent' ? '#ff4081' : '#f44336'">
+            {{ stat.value }}
+          </div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- User Limits -->
+  <mat-card class="limits-card" *ngIf="userLimits">
+    <mat-card-content>
+      <div class="limits-info">
+        <mat-icon>people</mat-icon>
+        <span>{{ getUserLimitText() }}</span>
+        <span class="plan-badge">{{ userLimits.plan | titlecase }} Plan</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Filters and Search -->
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <div class="filters-container">
+        <!-- Search -->
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search team members</mat-label>
+          <input matInput 
+                 [(ngModel)]="searchTerm" 
+                 (keyup.enter)="onSearch()" 
+                 placeholder="Name or email">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <!-- Role Filter -->
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select [(ngModel)]="roleFilter" (selectionChange)="onFilterChange()">
+            <mat-option *ngFor="let role of roles" [value]="role.value">
+              {{ role.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Status Filter -->
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select [(ngModel)]="statusFilter" (selectionChange)="onFilterChange()">
+            <mat-option *ngFor="let status of statuses" [value]="status.value">
+              {{ status.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Search Button -->
+        <button mat-raised-button color="primary" (click)="onSearch()">
+          <mat-icon>search</mat-icon>
+          Search
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Team Members Table -->
+  <mat-card class="table-card">
+    <mat-card-content>
+      <!-- Loading State -->
+      <div *ngIf="loading" class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Loading team members...</p>
+      </div>
+
+      <!-- Table -->
+      <div *ngIf="!loading" class="table-container">
+        <table mat-table [dataSource]="teamMembers" class="team-table">
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let member">
+              <div class="member-info">
+                <div class="member-name">{{ member.fullName }}</div>
+                <div class="member-meta" *ngIf="member.invitedBy">
+                  Invited by {{ member.invitedBy.fullName }}
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Email Column -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let member">{{ member.email }}</td>
+          </ng-container>
+
+          <!-- Role Column -->
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let member">
+              <mat-chip [color]="getRoleColor(member.role)" selected>
+                {{ getRoleDisplayName(member.role) }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let member">
+              <mat-chip [color]="getStatusColor(member.status)" selected>
+                {{ getStatusDisplayName(member.status) }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Last Activity Column -->
+          <ng-container matColumnDef="lastActivity">
+            <th mat-header-cell *matHeaderCellDef>Last Activity</th>
+            <td mat-cell *matCellDef="let member">
+              <div class="activity-info">
+                <span>{{ formatLastActivity(member.lastActivity) }}</span>
+                <small *ngIf="member.lastLogin">
+                  Last login: {{ formatLastActivity(member.lastLogin) }}
+                </small>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let member">
+              <button mat-icon-button [matMenuTriggerFor]="actionMenu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              
+              <mat-menu #actionMenu="matMenu">
+                <!-- Edit Role -->
+                <button mat-menu-item [matMenuTriggerFor]="roleMenu" *ngIf="member.status === 'active'">
+                  <mat-icon>admin_panel_settings</mat-icon>
+                  <span>Change Role</span>
+                </button>
+                
+                <!-- Toggle Status -->
+                <button mat-menu-item (click)="toggleMemberStatus(member)" *ngIf="member.status !== 'pending'">
+                  <mat-icon>{{ member.status === 'active' ? 'pause' : 'play_arrow' }}</mat-icon>
+                  <span>{{ member.status === 'active' ? 'Deactivate' : 'Activate' }}</span>
+                </button>
+                
+                <!-- Resend Invitation -->
+                <button mat-menu-item (click)="resendInvitation(member)" *ngIf="member.status === 'pending'">
+                  <mat-icon>mail</mat-icon>
+                  <span>Resend Invitation</span>
+                </button>
+                
+                <!-- Remove Member -->
+                <button mat-menu-item (click)="removeMember(member)" class="remove-action">
+                  <mat-icon>delete</mat-icon>
+                  <span>Remove from Team</span>
+                </button>
+              </mat-menu>
+
+              <!-- Role Change Submenu -->
+              <mat-menu #roleMenu="matMenu">
+                <button mat-menu-item 
+                        *ngFor="let role of roles" 
+                        (click)="updateMemberRole(member, role.value)"
+                        [disabled]="!role.value || role.value === member.role">
+                  {{ role.label }}
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <!-- No Data State -->
+        <div *ngIf="teamMembers.length === 0" class="no-data">
+          <mat-icon>people_outline</mat-icon>
+          <h3>No team members found</h3>
+          <p>{{ searchTerm || roleFilter || statusFilter ? 'Try adjusting your search filters' : 'Start by inviting your first team member' }}</p>
+          <button mat-raised-button color="primary" (click)="openInviteDialog()" *ngIf="!searchTerm && !roleFilter && !statusFilter">
+            <mat-icon>person_add</mat-icon>
+            Invite Team Member
+          </button>
+        </div>
+
+        <!-- Pagination -->
+        <mat-paginator 
+          *ngIf="teamMembers.length > 0"
+          [length]="totalMembers"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[10, 20, 50, 100]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons>
+        </mat-paginator>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

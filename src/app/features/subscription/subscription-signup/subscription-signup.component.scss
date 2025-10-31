@@ -1,0 +1,426 @@
+.subscription-container {
+  display: flex;
+  min-height: 100vh;
+  
+  // Left Panel
+  .left-panel {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    
+    .content {
+      max-width: 500px;
+      
+      .title {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 24px;
+      }
+      
+      .description {
+        font-size: 18px;
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 40px;
+      }
+      
+      .testimonial {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 24px;
+        border-radius: 12px;
+        border-left: 4px solid #4fc3f7;
+        
+        blockquote {
+          font-size: 16px;
+          font-style: italic;
+          margin: 0 0 16px 0;
+          line-height: 1.5;
+        }
+        
+        cite {
+          font-size: 14px;
+          opacity: 0.8;
+          font-style: normal;
+        }
+      }
+    }
+  }
+  
+  // Right Panel
+  .right-panel {
+    flex: 1;
+    background: white;
+    overflow-y: auto;
+    
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+  }
+  
+  // Header
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      color: #1976d2;
+      font-size: 24px;
+      font-weight: 600;
+      
+      mat-icon {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+    
+    h2 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #212121;
+      margin: 0 0 8px 0;
+    }
+    
+    p {
+      color: #757575;
+      margin: 0;
+    }
+  }
+  
+  // Billing Toggle
+  .billing-toggle {
+    display: flex;
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 32px;
+    
+    .toggle-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #757575;
+      position: relative;
+      transition: all 0.3s ease;
+      
+      &.active {
+        background: white;
+        color: #1976d2;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      
+      .save-badge {
+        background: #4caf50;
+        color: white;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+        font-weight: 600;
+      }
+    }
+  }
+  
+  // Plans Section
+  .plans-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+    
+    .plan-card {
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      
+      &:hover {
+        border-color: #1976d2;
+        box-shadow: 0 4px 12px rgba(25, 118, 210, 0.1);
+      }
+      
+      &.selected {
+        border-color: #1976d2;
+        background: #f3f8ff;
+        box-shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+      }
+      
+      &.recommended {
+        border-color: #4caf50;
+        
+        .recommended-badge {
+          position: absolute;
+          top: -8px;
+          right: 20px;
+          background: #4caf50;
+          color: white;
+          padding: 4px 12px;
+          border-radius: 12px;
+          font-size: 12px;
+          font-weight: 600;
+        }
+      }
+      
+      .plan-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        
+        .plan-info {
+          h4 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #212121;
+          }
+          
+          .price {
+            .amount {
+              font-size: 24px;
+              font-weight: 700;
+              color: #1976d2;
+            }
+            
+            .period {
+              color: #757575;
+              margin-left: 4px;
+            }
+          }
+        }
+        
+        .plan-select {
+          .radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+            
+            &.checked {
+              border-color: #1976d2;
+              
+              &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 10px;
+                height: 10px;
+                background: #1976d2;
+                border-radius: 50%;
+              }
+            }
+          }
+        }
+      }
+      
+      .features-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        
+        li {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 4px 0;
+          font-size: 14px;
+          color: #424242;
+          
+          .check-icon {
+            color: #4caf50;
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+    }
+  }
+  
+  // Form Styles
+  .signup-form {
+    .section-header {
+      margin: 32px 0 16px 0;
+      
+      h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #212121;
+      }
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 16px;
+      
+      .half-width {
+        flex: 1;
+      }
+    }
+    
+    .full-width {
+      width: 100%;
+    }
+    
+    mat-form-field {
+      margin-bottom: 16px;
+      
+      .card-icon {
+        color: #757575;
+      }
+    }
+  }
+  
+  // Price Breakdown
+  .price-breakdown {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 24px 0;
+    
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      
+      &.total {
+        padding-top: 16px;
+        font-size: 18px;
+      }
+      
+      .discount {
+        color: #4caf50;
+        font-weight: 500;
+      }
+    }
+    
+    mat-divider {
+      margin: 8px 0;
+    }
+  }
+  
+  // Submit Button
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    
+    mat-spinner {
+      margin-right: 8px;
+    }
+  }
+  
+  // Security Notice
+  .security-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #4caf50;
+    font-size: 14px;
+    margin-bottom: 16px;
+    
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+  
+  // Terms
+  .terms {
+    text-align: center;
+    font-size: 12px;
+    color: #757575;
+    line-height: 1.4;
+    margin: 0;
+    
+    a {
+      color: #1976d2;
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .subscription-container {
+    flex-direction: column;
+    
+    .left-panel {
+      min-height: 300px;
+      
+      .content {
+        text-align: center;
+        
+        .title {
+          font-size: 36px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .subscription-container {
+    .left-panel {
+      padding: 24px;
+      
+      .content {
+        .title {
+          font-size: 28px;
+        }
+        
+        .description {
+          font-size: 16px;
+        }
+      }
+    }
+    
+    .right-panel .form-container {
+      padding: 24px;
+    }
+    
+    .plans-section .plan-card {
+      padding: 16px;
+    }
+    
+    .form-row {
+      flex-direction: column;
+      
+      .half-width {
+        width: 100%;
+      }
+    }
+  }
+}

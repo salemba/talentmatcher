@@ -1,6 +1,27 @@
-# Frontend
+# Talent Matcher Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+Angular 20+ application with Material UI components and standalone architecture. This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+
+## 🚀 **Recent Updates & Features**
+
+### ✨ **New Features**
+- **Conditional Layout System**: Smart routing that shows clean layouts for auth pages and full layouts for dashboard
+- **Subscription Signup Flow**: Complete subscription component matching design specifications
+- **Professional User Interface**: Enhanced user menu with proper logout functionality
+- **Service Integration**: Properly connected Analytics, Candidates, and Jobs services
+
+### 🔧 **Bug Fixes**
+- Fixed Material UI import issues in standalone components
+- Resolved routing conflicts that redirected users incorrectly
+- Fixed analytics component data loading and API integration
+- Corrected component export and import paths
+
+### 🏗 **Architecture**
+- **Standalone Components**: Modern Angular architecture without NgModules
+- **Material UI**: Comprehensive Material Design components
+- **Reactive Forms**: Form validation and data binding
+- **Lazy Loading**: Route-based code splitting for better performance
+- **TypeScript Strict Mode**: Enhanced type safety and error catching
 
 ## Development server
 

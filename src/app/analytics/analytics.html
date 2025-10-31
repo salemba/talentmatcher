@@ -1,0 +1,237 @@
+<div class="analytics-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Analytics Dashboard</h1>
+      <p>Comprehensive insights into your talent matching performance</p>
+    </div>
+    <div class="header-actions">
+      <mat-form-field appearance="outline" class="period-select">
+        <mat-label>Time Period</mat-label>
+        <mat-select [(value)]="selectedPeriod" (selectionChange)="onPeriodChange()">
+          <mat-option *ngFor="let option of periodOptions" [value]="option.value">
+            {{ option.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button mat-stroked-button (click)="exportReport()">
+        <mat-icon>download</mat-icon>
+        Export Report
+      </button>
+    </div>
+  </div>
+
+  <!-- Key Performance Indicators -->
+  <div class="kpi-section">
+    <h2>Key Performance Indicators</h2>
+    <div class="kpi-grid">
+      <mat-card class="kpi-card">
+        <mat-card-content>
+          <div class="kpi-content">
+            <div class="kpi-info">
+              <h3>{{ kpis.totalMatches | number }}</h3>
+              <p>Total Matches</p>
+            </div>
+            <mat-icon class="kpi-icon matches">link</mat-icon>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="kpi-card">
+        <mat-card-content>
+          <div class="kpi-content">
+            <div class="kpi-info">
+              <h3>{{ kpis.successRate }}%</h3>
+              <p>Success Rate</p>
+            </div>
+            <mat-icon class="kpi-icon success">trending_up</mat-icon>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="kpi-card">
+        <mat-card-content>
+          <div class="kpi-content">
+            <div class="kpi-info">
+              <h3>{{ kpis.avgTimeToHire }}</h3>
+              <p>Avg. Days to Hire</p>
+            </div>
+            <mat-icon class="kpi-icon time">schedule</mat-icon>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="kpi-card">
+        <mat-card-content>
+          <div class="kpi-content">
+            <div class="kpi-info">
+              <h3>${{ kpis.revenue | number }}</h3>
+              <p>Revenue Generated</p>
+            </div>
+            <mat-icon class="kpi-icon revenue">attach_money</mat-icon>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-row">
+      <mat-card class="chart-card large">
+        <mat-card-header>
+          <mat-card-title>Matches & Applications Trend</mat-card-title>
+          <mat-card-subtitle>Monthly performance over the year</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <canvas *ngIf="isBrowser" baseChart
+                  [data]="matchTrendChart.data"
+                  [options]="matchTrendChart.options"
+                  [type]="matchTrendChart.type">
+          </canvas>
+          <div *ngIf="!isBrowser" class="chart-placeholder">
+            Chart will load when browser JavaScript is available
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card small">
+        <mat-card-header>
+          <mat-card-title>Industry Breakdown</mat-card-title>
+          <mat-card-subtitle>Placements by industry</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <canvas *ngIf="isBrowser" baseChart
+                  [data]="industryChart.data"
+                  [options]="industryChart.options"
+                  [type]="industryChart.type">
+          </canvas>
+          <div *ngIf="!isBrowser" class="chart-placeholder">
+            Chart will load when browser JavaScript is available
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="chart-row">
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Salary Distribution</mat-card-title>
+          <mat-card-subtitle>Placements by salary range</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <canvas *ngIf="isBrowser" baseChart
+                  [data]="salaryChart.data"
+                  [options]="salaryChart.options"
+                  [type]="salaryChart.type">
+          </canvas>
+          <div *ngIf="!isBrowser" class="chart-placeholder">
+            Chart will load when browser JavaScript is available
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Time to Hire</mat-card-title>
+          <mat-card-subtitle>Hiring completion timeline</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <canvas *ngIf="isBrowser" baseChart
+                  [data]="timeToHireChart.data"
+                  [options]="timeToHireChart.options"
+                  [type]="timeToHireChart.type">
+          </canvas>
+          <div *ngIf="!isBrowser" class="chart-placeholder">
+            Chart will load when browser JavaScript is available
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Conversion Funnel -->
+  <div class="funnel-section">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Conversion Funnel</mat-card-title>
+        <mat-card-subtitle>Application to hire conversion rates</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="funnel-container">
+          <div class="funnel-stage" *ngFor="let stage of funnelData; let i = index">
+            <div class="stage-bar" [style.width.%]="stage.percentage">
+              <div class="stage-content">
+                <div class="stage-label">{{ stage.stage }}</div>
+                <div class="stage-numbers">
+                  <span class="stage-count">{{ stage.count | number }}</span>
+                  <span class="stage-percentage">{{ stage.percentage }}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Performance Tables -->
+  <div class="tables-section">
+    <div class="table-row">
+      <!-- Top Skills in Demand -->
+      <mat-card class="table-card">
+        <mat-card-header>
+          <mat-card-title>Top Skills in Demand</mat-card-title>
+          <mat-card-subtitle>Most requested skills by employers</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="skills-list">
+            <div class="skill-item" *ngFor="let skill of topSkills">
+              <div class="skill-info">
+                <div class="skill-name">{{ skill.skill }}</div>
+                <div class="skill-candidates">{{ skill.candidates }} candidates</div>
+              </div>
+              <div class="skill-demand">
+                <div class="demand-bar">
+                  <div class="demand-fill" 
+                       [style.width.%]="skill.demand"
+                       [style.background-color]="getDemandColor(skill.demand)">
+                  </div>
+                </div>
+                <span class="demand-value" [style.color]="getDemandColor(skill.demand)">
+                  {{ skill.demand }}%
+                </span>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Top Clients -->
+      <mat-card class="table-card">
+        <mat-card-header>
+          <mat-card-title>Top Performing Clients</mat-card-title>
+          <mat-card-subtitle>Highest revenue and satisfaction</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="clients-list">
+            <div class="client-item" *ngFor="let client of topClients">
+              <div class="client-info">
+                <div class="client-name">{{ client.company }}</div>
+                <div class="client-stats">
+                  <span class="hires">{{ client.hires }} hires</span>
+                  <span class="revenue">${{ client.revenue | number }}</span>
+                </div>
+              </div>
+              <div class="client-satisfaction">
+                <mat-chip [color]="getSatisfactionColor(client.satisfaction) === '#4caf50' ? 'primary' : 'accent'">
+                  {{ client.satisfaction }}% satisfaction
+                </mat-chip>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
